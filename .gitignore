@@ -1,0 +1,30 @@
+# Data files are large and can be downloaded again (only the empty dataaw folder is kept)
+data/*
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+
+# Python virtual environment
+python/.venv/
+__pycache__/
+
+# Visual Studio / SSIS build output and user files
+ssis/**/bin/
+ssis/**/obj/
+*.user
+.vs/
+
+# Unpacked copies of data\raw (made by scripts\extract_raw.ps1)
+data/extracted/
+
+# Personal notes and helper files (kept locally, not part of the deliverable)
+CLAUDE.md
+.claude/
+powerbi/MODEL_NOTES.md
+docs/video_outline.md
+docs/screenshots.md
+scripts/build_documentation.py
+
+# Course specification, .docx or .pdf (contains personal contact details)
+*Homework*Spec*.docx
+*Homework*Spec*.pdf

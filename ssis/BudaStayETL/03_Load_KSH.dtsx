@@ -1,0 +1,831 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/3/2026 10:33:52 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MSI"
+  DTS:CreatorName="MSI\Peter"
+  DTS:DTSID="{E6C94891-1499-43DF-9172-86460522EB76}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:ProtectionLevel="0"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="03_Load_KSH"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{80F096A8-654E-434D-B22F-1312CA1D541E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[KSH flat file]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{DED2C989-D41E-43AF-88FA-464BCFB6759B}"
+      DTS:ObjectName="KSH flat file">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\BudaStay\data\raw\ksh\ksh_2025_budapest.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="location"
+              DTS:DTSID="{BDA25D51-858E-4A6F-8296-B424148BB4D5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="family_house_price"
+              DTS:DTSID="{9553B326-D908-432F-A296-ADDDE1399844}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="family_house_count"
+              DTS:DTSID="{61955D12-20D4-44DF-9EEA-9C7D95199D0A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="apartment_building_price"
+              DTS:DTSID="{F80BE794-1A84-46E8-BAC2-7A7071603ABA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="apartment_building_count"
+              DTS:DTSID="{0A71D3D5-98CD-4228-B471-0A2B54372812}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="panel_price"
+              DTS:DTSID="{4A740628-9851-4D0D-BC7C-A103712371F9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="panel_count"
+              DTS:DTSID="{58137709-CF04-4DB3-B6BE-B543769C5D52}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="all_flats_price"
+              DTS:DTSID="{F0246D81-1D03-4A5F-A4B0-E8D1D648AA16}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="all_flats_count"
+              DTS:DTSID="{D512A8B6-24D9-44DD-AD38-0E04D61FFA16}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="all_flats_rel_spread_pct"
+              DTS:DTSID="{BB1A2E77-91C5-4A94-B637-FCECF0A2B6DE}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Empty raw ksh_flat_prices"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B0F291BA-AF8B-4EE3-971F-AFB976E0FB85}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Empty raw ksh_flat_prices"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{2D9BAA2B-DF09-4344-82D7-08F9EABE99DA}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE raw.ksh_flat_prices;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load KSH file into raw"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{A2F65894-73AD-494C-A412-29B0EE3F16EE}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load KSH file into raw"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load KSH file into raw\KSH csv"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="KSH csv"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load KSH file into raw\KSH csv.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[KSH flat file]"
+                  connectionManagerRefId="Package.ConnectionManagers[KSH flat file]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[location]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[location]"
+                      length="100"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[location]"
+                      name="location"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[family_house_price]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[family_house_price]"
+                      length="30"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[family_house_price]"
+                      name="family_house_price"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[family_house_count]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[family_house_count]"
+                      length="30"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[family_house_count]"
+                      name="family_house_count"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[apartment_building_price]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[apartment_building_price]"
+                      length="30"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[apartment_building_price]"
+                      name="apartment_building_price"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[apartment_building_count]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[apartment_building_count]"
+                      length="30"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[apartment_building_count]"
+                      name="apartment_building_count"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[panel_price]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[panel_price]"
+                      length="30"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[panel_price]"
+                      name="panel_price"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[panel_count]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[panel_count]"
+                      length="30"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[panel_count]"
+                      name="panel_count"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[all_flats_price]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[all_flats_price]"
+                      length="30"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[all_flats_price]"
+                      name="all_flats_price"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[all_flats_count]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[all_flats_count]"
+                      length="30"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[all_flats_count]"
+                      name="all_flats_count"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[all_flats_rel_spread_pct]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[all_flats_rel_spread_pct]"
+                      length="30"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[all_flats_rel_spread_pct]"
+                      name="all_flats_rel_spread_pct"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[location]"
+                      dataType="wstr"
+                      length="100"
+                      name="location" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[family_house_price]"
+                      dataType="wstr"
+                      length="30"
+                      name="family_house_price" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[family_house_count]"
+                      dataType="wstr"
+                      length="30"
+                      name="family_house_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[apartment_building_price]"
+                      dataType="wstr"
+                      length="30"
+                      name="apartment_building_price" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[apartment_building_count]"
+                      dataType="wstr"
+                      length="30"
+                      name="apartment_building_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[panel_price]"
+                      dataType="wstr"
+                      length="30"
+                      name="panel_price" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[panel_count]"
+                      dataType="wstr"
+                      length="30"
+                      name="panel_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[all_flats_price]"
+                      dataType="wstr"
+                      length="30"
+                      name="all_flats_price" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[all_flats_count]"
+                      dataType="wstr"
+                      length="30"
+                      name="all_flats_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].ExternalColumns[all_flats_rel_spread_pct]"
+                      dataType="wstr"
+                      length="30"
+                      name="all_flats_rel_spread_pct" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load KSH file into raw\raw ksh_flat_prices"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="raw ksh_flat_prices"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[raw].[ksh_flat_prices]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load KSH file into raw\raw ksh_flat_prices.Connections[OleDbConnection]"
+                  connectionManagerID="{2D9BAA2B-DF09-4344-82D7-08F9EABE99DA}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BudaStay]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].Columns[location]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="location"
+                      externalMetadataColumnId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[location]"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[location]" />
+                    <inputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].Columns[family_house_price]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="family_house_price"
+                      externalMetadataColumnId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[family_house_price]"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[family_house_price]" />
+                    <inputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].Columns[family_house_count]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="family_house_count"
+                      externalMetadataColumnId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[family_house_count]"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[family_house_count]" />
+                    <inputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].Columns[apartment_building_price]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="apartment_building_price"
+                      externalMetadataColumnId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[apartment_building_price]"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[apartment_building_price]" />
+                    <inputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].Columns[apartment_building_count]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="apartment_building_count"
+                      externalMetadataColumnId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[apartment_building_count]"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[apartment_building_count]" />
+                    <inputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].Columns[panel_price]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="panel_price"
+                      externalMetadataColumnId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[panel_price]"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[panel_price]" />
+                    <inputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].Columns[panel_count]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="panel_count"
+                      externalMetadataColumnId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[panel_count]"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[panel_count]" />
+                    <inputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].Columns[all_flats_price]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="all_flats_price"
+                      externalMetadataColumnId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[all_flats_price]"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[all_flats_price]" />
+                    <inputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].Columns[all_flats_count]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="all_flats_count"
+                      externalMetadataColumnId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[all_flats_count]"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[all_flats_count]" />
+                    <inputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].Columns[all_flats_rel_spread_pct]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="all_flats_rel_spread_pct"
+                      externalMetadataColumnId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[all_flats_rel_spread_pct]"
+                      lineageId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output].Columns[all_flats_rel_spread_pct]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[location]"
+                      dataType="wstr"
+                      length="100"
+                      name="location" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[family_house_price]"
+                      dataType="wstr"
+                      length="30"
+                      name="family_house_price" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[family_house_count]"
+                      dataType="wstr"
+                      length="30"
+                      name="family_house_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[apartment_building_price]"
+                      dataType="wstr"
+                      length="30"
+                      name="apartment_building_price" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[apartment_building_count]"
+                      dataType="wstr"
+                      length="30"
+                      name="apartment_building_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[panel_price]"
+                      dataType="wstr"
+                      length="30"
+                      name="panel_price" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[panel_count]"
+                      dataType="wstr"
+                      length="30"
+                      name="panel_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[all_flats_price]"
+                      dataType="wstr"
+                      length="30"
+                      name="all_flats_price" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[all_flats_count]"
+                      dataType="wstr"
+                      length="30"
+                      name="all_flats_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input].ExternalColumns[all_flats_rel_spread_pct]"
+                      dataType="wstr"
+                      length="30"
+                      name="all_flats_rel_spread_pct" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load KSH file into raw\raw ksh_flat_prices.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load KSH file into raw\raw ksh_flat_prices.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load KSH file into raw\raw ksh_flat_prices.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load KSH file into raw\raw ksh_flat_prices.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load KSH file into raw.Paths[Flat File Source Output]"
+              endId="Package\Load KSH file into raw\raw ksh_flat_prices.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Load KSH file into raw\KSH csv.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{7EEFFBDD-BACA-4D5F-B30C-8B06AB155538}"
+      DTS:From="Package\Empty raw ksh_flat_prices"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load KSH file into raw" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170,42"
+          Id="Package\Empty raw ksh_flat_prices"
+          TopLeft="421,137" />
+        <NodeLayout
+          Size="187,42"
+          Id="Package\Load KSH file into raw"
+          TopLeft="415,248" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="507.25,179">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,69"
+              Start="0,0"
+              End="0,61.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,61.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load KSH file into raw">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="121,42"
+          Id="Package\Load KSH file into raw\KSH csv"
+          TopLeft="567,199" />
+        <NodeLayout
+          Size="173,42"
+          Id="Package\Load KSH file into raw\raw ksh_flat_prices"
+          TopLeft="536,328" />
+        <EdgeLayout
+          Id="Package\Load KSH file into raw.Paths[Flat File Source Output]"
+          TopLeft="625,241">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,87"
+              Start="0,0"
+              End="0,79.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,79.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load KSH file into raw\raw ksh_flat_prices">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

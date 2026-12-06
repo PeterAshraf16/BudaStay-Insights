@@ -1,0 +1,188 @@
+createOrReplace
+
+	ref table fact_listing_snapshot
+
+		measure 'Active listings' = COUNTROWS ( fact_listing_snapshot )
+			formatString: #,0
+			displayFolder: 1 KPI
+
+		measure 'Avg nightly price' = AVERAGE ( fact_listing_snapshot[price_huf] )
+			formatString: #,0
+			displayFolder: 1 KPI
+
+		measure 'Occupancy 30d' = AVERAGE ( fact_listing_snapshot[occupancy_30d] )
+			formatString: 0.0%
+			displayFolder: 1 KPI
+
+		measure 'Avg monthly revenue' = AVERAGE ( fact_listing_snapshot[monthly_revenue_huf] )
+			formatString: #,0
+			displayFolder: 1 KPI
+
+		measure 'Professional host share' = AVERAGE ( fact_listing_snapshot[is_professional_host] )
+			formatString: 0.0%
+			displayFolder: 1 KPI
+
+		measure 'Active listings target' = 10500
+			formatString: #,0
+			displayFolder: 1 KPI
+
+		measure 'Avg nightly price target' = 46000
+			formatString: #,0
+			displayFolder: 1 KPI
+
+		measure 'Occupancy 30d target' = 0.60
+			formatString: 0.0%
+			displayFolder: 1 KPI
+
+		measure 'Avg monthly revenue target' = 828000
+			formatString: #,0
+			displayFolder: 1 KPI
+
+		measure 'Professional host share target' = 0.70
+			formatString: 0.0%
+			displayFolder: 1 KPI
+
+		measure 'Active listings vs target' = [Active listings] - [Active listings target]
+			formatString: "+#,0;-#,0;0"
+			displayFolder: 1 KPI
+
+		measure 'Avg nightly price vs target' = [Avg nightly price] - [Avg nightly price target]
+			formatString: "+#,0;-#,0;0"
+			displayFolder: 1 KPI
+
+		measure 'Avg monthly revenue vs target' = [Avg monthly revenue] - [Avg monthly revenue target]
+			formatString: "+#,0;-#,0;0"
+			displayFolder: 1 KPI
+
+		measure 'Occupancy 30d vs target' = ( [Occupancy 30d] - [Occupancy 30d target] ) * 100
+			formatString: "+0.0"" pp"";-0.0"" pp"";0.0"" pp"""
+			displayFolder: 1 KPI
+
+		measure 'Professional host share vs target' = ( [Professional host share] - [Professional host share target] ) * 100
+			formatString: "+0.0"" pp"";-0.0"" pp"";0.0"" pp"""
+			displayFolder: 1 KPI
+
+		measure 'Active listings prev' =
+				VAR prevKey = SELECTEDVALUE ( dim_snapshot[previous_complete_date_key] )
+				RETURN
+					IF (
+						NOT ISBLANK ( prevKey ),
+						CALCULATE ( [Active listings], REMOVEFILTERS ( dim_snapshot ), dim_snapshot[date_key] = prevKey )
+					)
+			formatString: #,0
+			displayFolder: 2 Trend
+
+		measure 'Avg nightly price prev' =
+				VAR prevKey = SELECTEDVALUE ( dim_snapshot[previous_complete_date_key] )
+				RETURN
+					IF (
+						NOT ISBLANK ( prevKey ),
+						CALCULATE ( [Avg nightly price], REMOVEFILTERS ( dim_snapshot ), dim_snapshot[date_key] = prevKey )
+					)
+			formatString: #,0
+			displayFolder: 2 Trend
+
+		measure 'Occupancy 30d prev' =
+				VAR prevKey = SELECTEDVALUE ( dim_snapshot[previous_complete_date_key] )
+				RETURN
+					IF (
+						NOT ISBLANK ( prevKey ),
+						CALCULATE ( [Occupancy 30d], REMOVEFILTERS ( dim_snapshot ), dim_snapshot[date_key] = prevKey )
+					)
+			formatString: 0.0%
+			displayFolder: 2 Trend
+
+		measure 'Avg monthly revenue prev' =
+				VAR prevKey = SELECTEDVALUE ( dim_snapshot[previous_complete_date_key] )
+				RETURN
+					IF (
+						NOT ISBLANK ( prevKey ),
+						CALCULATE ( [Avg monthly revenue], REMOVEFILTERS ( dim_snapshot ), dim_snapshot[date_key] = prevKey )
+					)
+			formatString: #,0
+			displayFolder: 2 Trend
+
+		measure 'Professional host share prev' =
+				VAR prevKey = SELECTEDVALUE ( dim_snapshot[previous_complete_date_key] )
+				RETURN
+					IF (
+						NOT ISBLANK ( prevKey ),
+						CALCULATE ( [Professional host share], REMOVEFILTERS ( dim_snapshot ), dim_snapshot[date_key] = prevKey )
+					)
+			formatString: 0.0%
+			displayFolder: 2 Trend
+
+		measure 'Active listings trend %' = DIVIDE ( [Active listings] - [Active listings prev], [Active listings prev] )
+			formatString: "+0.0%;-0.0%;0.0%"
+			displayFolder: 2 Trend
+
+		measure 'Avg nightly price trend %' = DIVIDE ( [Avg nightly price] - [Avg nightly price prev], [Avg nightly price prev] )
+			formatString: "+0.0%;-0.0%;0.0%"
+			displayFolder: 2 Trend
+
+		measure 'Avg monthly revenue trend %' = DIVIDE ( [Avg monthly revenue] - [Avg monthly revenue prev], [Avg monthly revenue prev] )
+			formatString: "+0.0%;-0.0%;0.0%"
+			displayFolder: 2 Trend
+
+		measure 'Occupancy 30d trend pp' =
+				IF ( NOT ISBLANK ( [Occupancy 30d prev] ), ( [Occupancy 30d] - [Occupancy 30d prev] ) * 100 )
+			formatString: "+0.0"" pp"";-0.0"" pp"";0.0"" pp"""
+			displayFolder: 2 Trend
+
+		measure 'Professional host share trend pp' =
+				IF ( NOT ISBLANK ( [Professional host share prev] ), ( [Professional host share] - [Professional host share prev] ) * 100 )
+			formatString: "+0.0"" pp"";-0.0"" pp"";0.0"" pp"""
+			displayFolder: 2 Trend
+
+		measure 'Comparison label' =
+				VAR cur = SELECTEDVALUE ( dim_snapshot[snapshot_label] )
+				VAR prevKey = SELECTEDVALUE ( dim_snapshot[previous_complete_date_key] )
+				VAR prevLabel = LOOKUPVALUE ( dim_snapshot[snapshot_label], dim_snapshot[date_key], prevKey )
+				RETURN
+					"Snapshot " & cur
+						& IF ( NOT ISBLANK ( prevLabel ), " compared with " & prevLabel & " (previous complete snapshot)" )
+			displayFolder: 2 Trend
+
+		measure 'Yield listings' = CALCULATE ( COUNTROWS ( fact_listing_snapshot ), fact_listing_snapshot[in_yield_calc] = 1 )
+			formatString: #,0
+			displayFolder: 3 Yield
+
+		measure 'Gross yield' =
+				DIVIDE (
+					CALCULATE ( SUM ( fact_listing_snapshot[insideairbnb_revenue_l365d] ), fact_listing_snapshot[in_yield_calc] = 1 ),
+					CALCULATE ( SUM ( fact_listing_snapshot[flat_value_huf] ), fact_listing_snapshot[in_yield_calc] = 1 )
+				)
+			formatString: 0.0%
+			displayFolder: 3 Yield
+
+		measure 'Gross yield shown' =
+				IF (
+					ISINSCOPE ( dim_listing[listing_label] ) || [Yield listings] >= 20,
+					[Gross yield]
+				)
+			formatString: 0.0%
+			displayFolder: 3 Yield
+
+		measure 'Gross yield upper limit' =
+				DIVIDE (
+					CALCULATE ( SUM ( fact_listing_snapshot[yearly_revenue_calendar_huf] ), fact_listing_snapshot[in_yield_calc] = 1 ),
+					CALCULATE ( SUM ( fact_listing_snapshot[flat_value_huf] ), fact_listing_snapshot[in_yield_calc] = 1 )
+				)
+			formatString: 0.0%
+			displayFolder: 3 Yield
+
+		measure 'District yield (ETL)' = MAX ( agg_district_snapshot[gross_yield] )
+			formatString: 0.0%
+			displayFolder: 3 Yield
+
+		measure 'District yield rank' = MIN ( agg_district_snapshot[yield_rank] )
+			formatString: #,0
+			displayFolder: 3 Yield
+
+		measure 'KSH price per m2' = AVERAGE ( dim_district[ksh_price_per_m2_huf] )
+			formatString: #,0
+			displayFolder: 3 Yield
+
+		measure 'Median nightly price' = MEDIAN ( fact_listing_snapshot[price_huf] )
+			formatString: #,0
+			displayFolder: 4 Drivers
